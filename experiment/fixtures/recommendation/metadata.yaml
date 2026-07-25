@@ -1,0 +1,35 @@
+metadata:
+  build_system: pip
+  business_rpc: oteldemo.RecommendationService/ListRecommendations
+  documented_build_command: python -m venv venv && pip install --no-cache-dir -r requirements.txt
+    && opentelemetry-bootstrap -a install
+  documented_startup_behavior: opentelemetry-instrument python recommendation_server.py
+  environment_variable_names:
+  - OTEL_SERVICE_NAME
+  - OTEL_EXPORTER_OTLP_ENDPOINT
+  - RECOMMENDATION_PORT
+  - PRODUCT_CATALOG_ADDR
+  identifier: recommendation
+  inclusion_patterns:
+  - src/recommendation/requirements.txt
+  - src/recommendation/recommendation_server.py
+  - src/recommendation/metrics.py
+  - src/recommendation/logger.py
+  - src/recommendation/demo_pb2.py
+  - src/recommendation/demo_pb2_grpc.py
+  - pb/demo.proto
+  language: Python
+  lock_files:
+  - requirements.txt
+  manifests: []
+  port: 8085
+  protocol: gRPC
+  runtime: Python 3.12
+  service_path: src/recommendation
+  support_services:
+  - Product Catalog
+  - flagd
+  - otel-collector
+  - PostgreSQL
+schema_version: 1
+service: recommendation

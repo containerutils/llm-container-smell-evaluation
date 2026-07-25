@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "service": "recommendation",
+  "source_commit": "b74a7bc7bbe66099c61951f42b24dab8b6f02d18",
+  "created_by_commit": "f6e8b36355de4e70a1abf6f6d76244893376e652",
+  "files": [
+    {
+      "path": "pb/demo.proto",
+      "bytes": 8080,
+      "sha256": "712594c1e1a144c2211ff0695d8db05864b4ddccfad2e9862cadff8ce311225f"
+    },
+    {
+      "path": "src/recommendation/demo_pb2.py",
+      "bytes": 15708,
+      "sha256": "0d717c3e4fd9568a0760dc28e5c446861e24e16a2969c47c16f6ff75dab199e3"
+    },
+    {
+      "path": "src/recommendation/demo_pb2_grpc.py",
+      "bytes": 43480,
+      "sha256": "866c0e8a05bfc5848521e8c607f552ea4951be0a2fc3817d14cfe8465d98adcd"
+    },
+    {
+      "path": "src/recommendation/logger.py",
+      "bytes": 1140,
+      "sha256": "3a5c699fdfbe74264b3ffd98e5ea009fb183a22b31bd766ba0d730dd6e18f0d7"
+    },
+    {
+      "path": "src/recommendation/metrics.py",
+      "bytes": 467,
+      "sha256": "e3261cffe9c1e67036ae6d7d983a3cfc3ce6f69260fbb2be49bb9f92154d2e8d"
+    },
+    {
+      "path": "src/recommendation/recommendation_server.py",
+      "bytes": 6200,
+      "sha256": "80617e0ca7e702e97c3d66ff8946c71045d9d6c98248c93a40e4f306a19d1498"
+    },
+    {
+      "path": "src/recommendation/requirements.txt",
+      "bytes": 356,
+      "sha256": "f8df1c771fb194b7a00db0e3628f11b843abfc526d833e391a0ed0d4df4911ec"
+    }
+  ],
+  "fixture_sha256": "e60260652e683463e5ca62638b68d24dcc2a40df83993d541124a909f6e44282"
+}

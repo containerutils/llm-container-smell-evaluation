@@ -1,0 +1,17 @@
+--- SERVICE OPERATIONAL CONTRACT ---
+Service Identifier: {{ service }}
+Target Platform: linux/amd64
+Programming Language: {{ language }}
+Required Runtime: {{ runtime }}
+Build System/Dependency Manager: {{ build_system }}
+Service Directory Path: {{ service_path }}
+Dependency Manifests: {{ manifests | join(', ') if manifests else 'None' }}
+Lock Files: {{ lock_files | join(', ') if lock_files else 'None' }}
+Documented Build Command: {{ documented_build_command }}
+Documented Startup Command: {{ documented_startup_behavior }}
+Expected Service Port: {{ port }}
+Expected Service Protocol: {{ protocol }}
+Required Environment Variables: {{ environment_variable_names | join(', ') }}
+Business RPC Contract: {{ business_rpc }}
+Direct Support Services: {{ support_services | join(', ') }}
+-----------------------------------

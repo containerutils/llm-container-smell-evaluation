@@ -1,0 +1,14 @@
+{
+  "run_id": "ad-m4-repository-aware-05",
+  "service": "ad",
+  "model_code": "m4",
+  "condition": "repository-aware",
+  "generation_outcome": "GENERATION_SUCCESS",
+  "cost_usd": null,
+  "prompt_tokens": 12384,
+  "completion_tokens": 5159,
+  "tokens_estimated": false,
+  "sampling": "provider-default",
+  "functional_outcome": "BUILD_FAILURE",
+  "image_size_bytes": null
+}

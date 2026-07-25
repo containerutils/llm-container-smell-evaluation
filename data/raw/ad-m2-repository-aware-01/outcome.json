@@ -1,0 +1,14 @@
+{
+  "run_id": "ad-m2-repository-aware-01",
+  "service": "ad",
+  "model_code": "m2",
+  "condition": "repository-aware",
+  "generation_outcome": "GENERATION_SUCCESS",
+  "cost_usd": null,
+  "prompt_tokens": 21769,
+  "completion_tokens": 1265,
+  "tokens_estimated": false,
+  "sampling": "provider-default",
+  "image_size_bytes": 343479407,
+  "functional_outcome": "FUNCTIONAL_SUCCESS"
+}

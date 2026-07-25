@@ -1,0 +1,14 @@
+{
+  "run_id": "ad-m3-repository-aware-04",
+  "service": "ad",
+  "model_code": "m3",
+  "condition": "repository-aware",
+  "generation_outcome": "GENERATION_SUCCESS",
+  "cost_usd": null,
+  "prompt_tokens": 14551,
+  "completion_tokens": 198,
+  "tokens_estimated": false,
+  "sampling": "provider-default",
+  "functional_outcome": "BUILD_FAILURE",
+  "image_size_bytes": null
+}

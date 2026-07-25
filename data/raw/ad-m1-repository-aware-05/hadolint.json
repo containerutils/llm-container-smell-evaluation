@@ -1,0 +1,1 @@
+[{"code":"DL3029","column":1,"file":"/tmp/main-study/experiment/results/raw/ad-m1-repository-aware-05/Dockerfile","level":"warning","line":1,"message":"Do not use --platform flag with FROM"},{"code":"DL3029","column":1,"file":"/tmp/main-study/experiment/results/raw/ad-m1-repository-aware-05/Dockerfile","level":"warning","line":10,"message":"Do not use --platform flag with FROM"}]

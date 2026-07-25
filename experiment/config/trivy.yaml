@@ -1,0 +1,13 @@
+# Trivy secondary/sensitivity scanner configuration
+version: 0.72.0
+prohibited_versions:
+  - "0.69.4"
+database:
+  auto-update: false
+  cache-dir: ~/.cache/trivy
+severity-mapping:
+  critical: "critical"
+  high: "high"
+  medium: "medium"
+  low: "low"
+  unknown: "unknown"

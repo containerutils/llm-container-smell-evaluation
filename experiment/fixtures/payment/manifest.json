@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "service": "payment",
+  "source_commit": "b74a7bc7bbe66099c61951f42b24dab8b6f02d18",
+  "created_by_commit": "f6e8b36355de4e70a1abf6f6d76244893376e652",
+  "files": [
+    {
+      "path": "pb/demo.proto",
+      "bytes": 8080,
+      "sha256": "712594c1e1a144c2211ff0695d8db05864b4ddccfad2e9862cadff8ce311225f"
+    },
+    {
+      "path": "src/payment/charge.js",
+      "bytes": 3088,
+      "sha256": "d1c37e2511bbc2b958c777620fb1c1301c46bdf764789bd189d364a7098e9eaf"
+    },
+    {
+      "path": "src/payment/index.js",
+      "bytes": 1865,
+      "sha256": "7c5f5cbb5fb5025471c1250f580f1336ab35847dda913805cf312ed324ee9c13"
+    },
+    {
+      "path": "src/payment/logger.js",
+      "bytes": 773,
+      "sha256": "d7f7579885f67c9b0b33c998e56ec9f1b20530e611901931e92ebec1c079d135"
+    },
+    {
+      "path": "src/payment/opentelemetry.js",
+      "bytes": 1689,
+      "sha256": "fe2c701d5d51baa4acaedcee3dcc873c7bd87354a7e019d08f56e2135abb9da4"
+    },
+    {
+      "path": "src/payment/package-lock.json",
+      "bytes": 114719,
+      "sha256": "c96425f34c4b4b33f1e05b28abc69ec62e567513561cb89984b72d97e5e4ecbd"
+    },
+    {
+      "path": "src/payment/package.json",
+      "bytes": 1286,
+      "sha256": "20a01ebbda080a5d597acf5b106689de070d9a814af5ef65be782f01ae532d98"
+    }
+  ],
+  "fixture_sha256": "2a66569621dc687abd5aefa4cbf8e33def3e6575dedcb54c9372453a435d9840"
+}

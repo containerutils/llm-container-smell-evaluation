@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "source_commit": "b74a7bc7bbe66099c61951f42b24dab8b6f02d18",
+  "source_path": "src/payment/Dockerfile",
+  "copied_without_modification": true,
+  "sha256": "9ae83d44445c9b998b3de98672f7f72702ed15c1788fafbed32a2c6ac3a48aa3"
+}

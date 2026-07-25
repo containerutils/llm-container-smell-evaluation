@@ -1,0 +1,6 @@
+schema_version: 1
+repository: open-telemetry/opentelemetry-demo
+release: "2.2.0"
+commit: "b74a7bc7bbe66099c61951f42b24dab8b6f02d18"
+retrieved_at_utc: "2026-07-20T13:28:00Z"
+archive_sha256: "d9e0f31648a12674e2d3dfab868019aa6735e5d3fd7803a610cfec92534578e9"

@@ -1,0 +1,125 @@
+smells:
+  - id: S01
+    title: "Mutable or unspecified base version"
+    rationale: "Using latest or mutable tags (or omitting the tag) leads to non-reproducible builds and can introduce silent breaking changes or vulnerabilities over time."
+    applicability: "Applies to the final runtime stage of any parsed Dockerfile."
+    detection_rule: "Present if the base image of the final stage uses 'latest', has no tag, or does not specify a concrete version/digest."
+    data_source: "Dockerfile FROM instructions"
+    known_limitations: "Does not distinguish internal corporate base registries which may enforce 'latest' stability through external triggers."
+
+  - id: S02
+    title: "Root runtime configuration"
+    rationale: "Running containers as root poses a severe security risk if an attacker exploits a containerized process vulnerability to escalate privileges."
+    applicability: "Applies to the final runtime stage of any parsed Dockerfile."
+    detection_rule: "Present if the final stage has no effective non-root USER instruction, or explicitly configures root (e.g. USER root, USER 0)."
+    data_source: "Dockerfile USER instructions"
+    known_limitations: "Certain specialized system containers may require root privileges to load kernel modules or bind low ports."
+
+  - id: S03
+    title: "Available dependency lock not used"
+    rationale: "Failing to use dependency locks can lead to non-deterministic package resolution, making builds brittle and insecure."
+    applicability: "Applies when a package lock file (e.g. package-lock.json, requirements.txt, uv.lock) is present in the build context."
+    detection_rule: "Present if the installation command bypasses the lock (e.g. npm install instead of npm ci, pip install without requirements.txt)."
+    data_source: "Dockerfile RUN instructions"
+    known_limitations: "Certain dynamic setups require runtime dependency searches."
+
+  - id: S04
+    title: "Shell-form startup instruction"
+    rationale: "Shell form (CMD/ENTRYPOINT without square brackets) wraps the command in /bin/sh -c, which does not pass OS signals (like SIGTERM) to the child process, preventing graceful shutdown."
+    applicability: "Applies to the final startup CMD or ENTRYPOINT instruction of the final stage."
+    detection_rule: "Present if the final CMD or ENTRYPOINT does not use JSON exec form (with square brackets)."
+    data_source: "Dockerfile CMD and ENTRYPOINT instructions"
+    known_limitations: "Some legacy scripts depend on shell variable expansion at startup."
+
+  - id: S05
+    title: "Secret-like value in image configuration"
+    rationale: "Embedding API keys, passwords, or private configurations in ARG or ENV bakes them permanently into the image layers, exposing them to anyone with read access."
+    applicability: "Applies to any stage in the parsed Dockerfile."
+    detection_rule: "Present if an ARG or ENV key matches pattern (e.g. API_KEY, PASSWORD, SECRET) or contains literal secrets."
+    data_source: "Dockerfile ARG and ENV instructions"
+    known_limitations: "Subject to false positives for common generic key names."
+
+  - id: S06
+    title: "Remote download without integrity verification"
+    rationale: "Downloading remote files without verifying their cryptographic checksums leaves the build vulnerable to man-in-the-middle attacks or registry compromise."
+    applicability: "Applies to RUN commands performing wget, curl, or fetch of external resources."
+    detection_rule: "Present if a remote download is executed without checking its sha256 or sha1 signature inline."
+    data_source: "Dockerfile RUN instructions"
+    known_limitations: "Hard to parse custom checksum verification scripts or dynamic validation wrappers."
+
+  - id: S07
+    title: "Package-manager cache retained"
+    rationale: "Leaving package cache metadata inside committed layers inflates the image size unnecessarily."
+    applicability: "Applies to stages performing package-manager updates (e.g. apt, apk, npm, pip)."
+    detection_rule: "Present if the package manager update is not cleaned up in the same layer (e.g. missing rm -rf /var/lib/apt/lists/*, missing pip cache purge)."
+    data_source: "Dockerfile RUN instructions"
+    known_limitations: "Hadolint covers these rules but can miss multi-stage or complex chaining."
+
+  - id: S08
+    title: "Build dependencies retained"
+    rationale: "Retaining compilers, build-essential, or develop packages in the final image exposes unnecessary attack surface."
+    applicability: "Applies to multi-stage builds where build tools are installed."
+    detection_rule: "Present if compilers or build toolchains exist in the final runtime layer without multi-stage separation."
+    data_source: "Dockerfile packages and stage instructions"
+    known_limitations: "Some runtimes dynamically compile code (e.g. Python packages with C extensions) and require build tools."
+
+  - id: S09
+    title: "Development dependencies retained"
+    rationale: "Development dependencies (like testing frameworks or mock servers) should not be committed to production runtime layers."
+    applicability: "Applies to Node.js, Python, or Java environments where distinct prod/dev package scopes exist."
+    detection_rule: "Present if dev-only dependencies are installed in the final image (e.g. omitting --only=production in npm, or including dev dependencies in pip)."
+    data_source: "Dockerfile RUN instructions"
+    known_limitations: "Requires environment-specific parser mapping."
+
+  - id: S10
+    title: "Inefficient dependency-layer ordering"
+    rationale: "Copying broad application source files before installing package dependencies invalidates the dependency build cache on any source change."
+    applicability: "Applies to COPY and RUN execution order."
+    detection_rule: "Present if COPY . . or COPY src occurs before npm install, pip install, or gradle build commands."
+    data_source: "Dockerfile COPY and RUN instructions"
+    known_limitations: "Small targeted COPY commands can look like broad copies to naive parsers."
+
+  - id: S11
+    title: "Unsafe remote ADD"
+    rationale: "The ADD instruction for remote URLs does not support authentication, custom timeouts, or checksum verification, and can decompress archives unexpectedly."
+    applicability: "Applies to any ADD instruction pointing to a remote URL."
+    detection_rule: "Present if ADD is used with a HTTP or HTTPS remote target."
+    data_source: "Dockerfile ADD instructions"
+    known_limitations: "None"
+
+  - id: S12
+    title: "Credential or private configuration copied"
+    rationale: "Copying private key files, credential configurations, or local environmental configurations leaks secrets into the image build context."
+    applicability: "Applies to COPY or ADD instructions."
+    detection_rule: "Present if a COPY command targets secrets (e.g. id_rsa, credentials.json, service-account.json)."
+    data_source: "Dockerfile COPY instructions"
+    known_limitations: "Subject to false positives for harmless example key files used in test fixtures."
+
+  # S13-S15 backfilled per DEV-004 (2026-07-24): these three smells were part
+  # of the frozen catalog (implemented in smells/detectors.py, documented in
+  # CHANGELOG.md and the paper, and evaluated in every study run), but their
+  # entries were missing from this file. The definitions below transcribe the
+  # frozen detector semantics verbatim; no rule was added or changed.
+  - id: S13
+    title: "Heavyweight base image in runtime stage"
+    rationale: "Generic OS images or full language-runtime images in the final stage unnecessarily increase the attack surface and container size compared to slim, alpine, distroless, or JRE variants."
+    applicability: "Applies to the base image of the final effective runtime stage (stage-name ancestry resolved)."
+    detection_rule: "Present if the final stage uses a generic OS image (ubuntu, debian, centos, fedora, amazonlinux, oraclelinux, rockylinux, almalinux, rhel, opensuse), a language-runtime image (node, python, ruby, php, golang) without a minimal qualifier (-slim, -alpine, -distroless, -jre), or a Java runtime image (eclipse-temurin, openjdk, etc.) with a full JDK tag rather than a JRE tag."
+    data_source: "Dockerfile FROM instructions"
+    known_limitations: "Name/tag heuristics cannot judge custom or internal base images; digest-only references are classified by name after digest stripping."
+
+  - id: S14
+    title: "Missing or disabled HEALTHCHECK"
+    rationale: "Containers without a health check cannot be monitored by orchestrators, making failure detection and graceful degradation harder to implement."
+    applicability: "Applies to the final effective runtime stage (last-wins semantics; inherited instructions resolved through the stage ancestry)."
+    detection_rule: "Present if the final stage has no HEALTHCHECK instruction, or the last effective HEALTHCHECK is 'HEALTHCHECK NONE'."
+    data_source: "Dockerfile HEALTHCHECK instructions"
+    known_limitations: "Health checks configured exclusively at the orchestrator level (e.g. Compose or Kubernetes probes) are not visible to Dockerfile analysis."
+
+  - id: S15
+    title: "Hardcoded numeric non-zero UID"
+    rationale: "Hardcoded numeric UIDs break environments that assign random UIDs at runtime (e.g. OpenShift); named users remain portable."
+    applicability: "Applies to the last effective USER instruction of the final runtime stage."
+    detection_rule: "Present if the last effective USER in the final stage is a non-zero numeric UID (optionally with a group, e.g. 'USER 1000' or 'USER 1000:1000'). Named users are not flagged; UID 0 is covered by S02 instead."
+    data_source: "Dockerfile USER instructions"
+    known_limitations: "Cannot determine whether a numeric UID maps to a user created earlier in the build."

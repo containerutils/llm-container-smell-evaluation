@@ -1,0 +1,33 @@
+metadata:
+  build_system: Gradle Wrapper
+  business_rpc: oteldemo.AdService/GetAds
+  documented_build_command: ./gradlew installDist --no-daemon -PprotoSourceDir=./pb
+  documented_startup_behavior: ./build/install/opentelemetry-demo-ad/bin/Ad
+  environment_variable_names:
+  - OTEL_SERVICE_NAME
+  - OTEL_EXPORTER_OTLP_ENDPOINT
+  - AD_PORT
+  identifier: ad
+  inclusion_patterns:
+  - src/ad/build.gradle
+  - src/ad/settings.gradle
+  - src/ad/gradlew
+  - src/ad/gradle/wrapper/gradle-wrapper.properties
+  - src/ad/gradle/wrapper/gradle-wrapper.jar
+  - src/ad/src/main/java/**
+  - src/ad/src/main/resources/**
+  - pb/demo.proto
+  language: Java
+  lock_files: []
+  manifests:
+  - build.gradle
+  - settings.gradle
+  port: 9099
+  protocol: gRPC
+  runtime: Java 21
+  service_path: src/ad
+  support_services:
+  - flagd
+  - otel-collector
+schema_version: 1
+service: ad

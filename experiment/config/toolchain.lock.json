@@ -1,0 +1,130 @@
+[
+  {
+    "name": "just",
+    "version": "just 1.57.0",
+    "source": "nix",
+    "nix_store_path": "/nix/store/q6yz42i47n2m27p5r40d9p73pwqqhbrq-just-1.57.0",
+    "sha256": "pre-calculated-or-unavailable",
+    "verified_at_utc": "2026-07-20T15:25:21Z"
+  },
+  {
+    "name": "tofu",
+    "version": "OpenTofu v1.12.4",
+    "source": "nix",
+    "nix_store_path": "/nix/store/ixj5rfa6klq6clhqvmhqkr0ba322pkgp-opentofu-1.12.4",
+    "sha256": "pre-calculated-or-unavailable",
+    "verified_at_utc": "2026-07-20T15:25:21Z"
+  },
+  {
+    "name": "aws",
+    "version": "aws-cli/2.35.11 Python/3.14.6 Darwin/25.3.0 source/arm64",
+    "source": "nix",
+    "nix_store_path": "/nix/store/q4bhxkfld2gnssbh2km26gpa8kldzkvg-awscli2-2.35.11",
+    "sha256": "pre-calculated-or-unavailable",
+    "verified_at_utc": "2026-07-20T15:25:21Z"
+  },
+  {
+    "name": "python3",
+    "version": "Python 3.14.6",
+    "source": "nix",
+    "nix_store_path": "/nix/store/llk2h8rxqzv7zh53bi413ffibjrxskxw-python3-3.14.6",
+    "sha256": "pre-calculated-or-unavailable",
+    "verified_at_utc": "2026-07-20T15:25:21Z"
+  },
+  {
+    "name": "uv",
+    "version": "uv 0.11.28 (aarch64-apple-darwin)",
+    "source": "nix",
+    "nix_store_path": "/nix/store/bfa05ywgyykfd0z0wzf0xri95yv2gyv0-uv-0.11.28",
+    "sha256": "pre-calculated-or-unavailable",
+    "verified_at_utc": "2026-07-20T15:25:21Z"
+  },
+  {
+    "name": "docker",
+    "version": "Docker version 29.6.1, build v29.6.1",
+    "source": "nix",
+    "nix_store_path": "/nix/store/rrvp61agkjzzgparwjb578ajpj52nk1s-docker-29.6.1",
+    "sha256": "pre-calculated-or-unavailable",
+    "verified_at_utc": "2026-07-20T15:25:21Z"
+  },
+  {
+    "name": "docker-compose",
+    "version": "Docker Compose version 5.3.1",
+    "source": "nix",
+    "nix_store_path": "/nix/store/cpjklli1q5kwcva0c0wbprpqdfqig5nc-docker-compose-5.3.1",
+    "sha256": "pre-calculated-or-unavailable",
+    "verified_at_utc": "2026-07-20T15:25:21Z"
+  },
+  {
+    "name": "hadolint",
+    "version": "Haskell Dockerfile Linter 2.14.0",
+    "source": "nix",
+    "nix_store_path": "/nix/store/2i0rrj376g3a6igsd7da1snrjf94g732-hadolint-2.14.0",
+    "sha256": "pre-calculated-or-unavailable",
+    "verified_at_utc": "2026-07-20T15:25:21Z"
+  },
+  {
+    "name": "grype",
+    "version": "Application:         grype",
+    "source": "nix",
+    "nix_store_path": "/nix/store/lma62bpyaggq8v11hdw8z5wz6xfcfrsq-grype-0.115.0",
+    "sha256": "pre-calculated-or-unavailable",
+    "verified_at_utc": "2026-07-20T15:25:21Z"
+  },
+  {
+    "name": "trivy",
+    "version": "Version: 0.72.0",
+    "source": "nix",
+    "nix_store_path": "/nix/store/l7wadl4cpivzj54w1pr014vckaiza5y7-trivy-0.72.0",
+    "sha256": "pre-calculated-or-unavailable",
+    "verified_at_utc": "2026-07-20T15:25:21Z"
+  },
+  {
+    "name": "grpcurl",
+    "version": "grpcurl 1.9.3",
+    "source": "nix",
+    "nix_store_path": "/nix/store/b9516x71bd0c8qfsn0lz56198ci48g1j-grpcurl-1.9.3",
+    "sha256": "pre-calculated-or-unavailable",
+    "verified_at_utc": "2026-07-20T15:25:21Z"
+  },
+  {
+    "name": "jq",
+    "version": "jq-1.8.2",
+    "source": "nix",
+    "nix_store_path": "/nix/store/w9rx3k3j6r1aijl9vbhdw0j8h6rzdwww-jq-1.8.2-bin",
+    "sha256": "pre-calculated-or-unavailable",
+    "verified_at_utc": "2026-07-20T15:25:21Z"
+  },
+  {
+    "name": "yq",
+    "version": "yq (https://github.com/mikefarah/yq/) version v4.53.3",
+    "source": "nix",
+    "nix_store_path": "/nix/store/9x8sapbkkkwxy4qn6lq32qx8bqf5d2jr-yq-go-4.53.3",
+    "sha256": "pre-calculated-or-unavailable",
+    "verified_at_utc": "2026-07-20T15:25:21Z"
+  },
+  {
+    "name": "git",
+    "version": "git version 2.54.0",
+    "source": "nix",
+    "nix_store_path": "/nix/store/01258rj9fvamcl4bf7yjffysmwyvd72i-git-2.54.0",
+    "sha256": "pre-calculated-or-unavailable",
+    "verified_at_utc": "2026-07-20T15:25:21Z"
+  },
+  {
+    "name": "cosign",
+    "version": "______   ______        _______. __    _______ .__   __.",
+    "source": "nix",
+    "nix_store_path": "/nix/store/zn1149m778jwrzhn48dbf5jhjsaa8bq9-cosign-3.1.1",
+    "sha256": "pre-calculated-or-unavailable",
+    "verified_at_utc": "2026-07-20T15:25:21Z"
+  },
+  {
+    "name": "latexmk",
+    "version": "Latexmk, John Collins, 15 June 2025. Version 4.87",
+    "source": "nix",
+    "nix_store_path": "/nix/store/hbp97g7gccb3p1gldqqlclvypr4858wn-texlive-combined-medium-2025-final",
+    "sha256": "pre-calculated-or-unavailable",
+    "verified_at_utc": "2026-07-20T15:25:21Z"
+  }
+]

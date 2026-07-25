@@ -1,0 +1,27 @@
+{
+  "smells": {
+    "S01": false,
+    "S02": true,
+    "S03": false,
+    "S04": false,
+    "S05": false,
+    "S06": false,
+    "S07": false,
+    "S08": true,
+    "S09": null,
+    "S10": true,
+    "S11": false,
+    "S12": false,
+    "S13": false,
+    "S14": true,
+    "S15": false
+  },
+  "metrics": {
+    "applicable_smells": 14,
+    "present_smells": 4,
+    "not_applicable_smells": [
+      "S09"
+    ],
+    "prevalence": 0.2857142857142857
+  }
+}

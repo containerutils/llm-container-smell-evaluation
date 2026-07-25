@@ -1,0 +1,5 @@
+--- REPOSITORY CONTEXT ---
+Below is a sanitized snapshot of relevant repository files. Files are sorted lexicographically by relative path.
+
+{{ repository_context_text }}
+-------------------------

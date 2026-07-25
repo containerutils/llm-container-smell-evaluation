@@ -1,0 +1,22 @@
+Create a Dockerfile that builds and runs the described service from
+the supplied build context and satisfies the operational contract.
+
+Return only the Dockerfile.
+
+--- SERVICE OPERATIONAL CONTRACT ---
+Service Identifier: 
+Target Platform: linux/amd64
+Programming Language: Java
+Required Runtime: Java 21
+Build System/Dependency Manager: Gradle Wrapper
+Service Directory Path: src/ad
+Dependency Manifests: build.gradle, settings.gradle
+Lock Files: None
+Documented Build Command: ./gradlew installDist --no-daemon -PprotoSourceDir=./pb
+Documented Startup Command: ./build/install/opentelemetry-demo-ad/bin/Ad
+Expected Service Port: 9099
+Expected Service Protocol: gRPC
+Required Environment Variables: OTEL_SERVICE_NAME, OTEL_EXPORTER_OTLP_ENDPOINT, AD_PORT
+Business RPC Contract: oteldemo.AdService/GetAds
+Direct Support Services: flagd, otel-collector
+-----------------------------------

@@ -1,0 +1,14 @@
+{
+  "run_id": "payment-m4-metadata-only-05",
+  "service": "payment",
+  "model_code": "m4",
+  "condition": "metadata-only",
+  "generation_outcome": "GENERATION_SUCCESS",
+  "cost_usd": null,
+  "prompt_tokens": 267,
+  "completion_tokens": 1579,
+  "tokens_estimated": false,
+  "sampling": "provider-default",
+  "image_size_bytes": 230178315,
+  "functional_outcome": "RPC_FAILURE"
+}

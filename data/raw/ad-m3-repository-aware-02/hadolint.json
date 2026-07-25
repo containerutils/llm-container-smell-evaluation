@@ -1,0 +1,1 @@
+[{"code":"DL3059","column":1,"file":"/tmp/main-study/experiment/results/raw/ad-m3-repository-aware-02/Dockerfile","level":"info","line":8,"message":"Multiple consecutive `RUN` instructions. Consider consolidation."}]

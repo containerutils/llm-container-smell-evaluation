@@ -1,0 +1,12 @@
+{
+  "run_id": "baseline-ad",
+  "service": "ad",
+  "model_code": "baseline",
+  "condition": "baseline",
+  "generation_outcome": "GENERATION_SUCCESS",
+  "cost_usd": 0.0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "image_size_bytes": 397790879,
+  "functional_outcome": "FUNCTIONAL_SUCCESS"
+}

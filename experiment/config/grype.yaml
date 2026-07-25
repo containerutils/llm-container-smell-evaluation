@@ -1,0 +1,12 @@
+# Grype confirmatory scanner configuration
+version: 0.115.0
+database:
+  auto-update: false
+  cache-dir: ~/.cache/grype
+  import-checksum: "d9e0f31648a12674e2d3dfab868019aa6735e5d3fd7803a610cfec92534578e9"
+severity-mapping:
+  critical: "critical"
+  high: "high"
+  medium: "medium"
+  low: "low"
+  negligible: "negligible"

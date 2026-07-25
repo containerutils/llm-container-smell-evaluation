@@ -1,0 +1,14 @@
+{
+  "run_id": "recommendation-m4-repository-aware-01",
+  "service": "recommendation",
+  "model_code": "m4",
+  "condition": "repository-aware",
+  "generation_outcome": "GENERATION_SUCCESS",
+  "cost_usd": null,
+  "prompt_tokens": 17707,
+  "completion_tokens": 4512,
+  "tokens_estimated": false,
+  "sampling": "provider-default",
+  "image_size_bytes": 170659124,
+  "functional_outcome": "FUNCTIONAL_SUCCESS"
+}

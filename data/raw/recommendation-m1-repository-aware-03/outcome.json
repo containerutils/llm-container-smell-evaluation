@@ -1,0 +1,14 @@
+{
+  "run_id": "recommendation-m1-repository-aware-03",
+  "service": "recommendation",
+  "model_code": "m1",
+  "condition": "repository-aware",
+  "generation_outcome": "GENERATION_SUCCESS",
+  "cost_usd": null,
+  "prompt_tokens": 17579,
+  "completion_tokens": 1252,
+  "tokens_estimated": false,
+  "sampling": "provider-default",
+  "image_size_bytes": 172368526,
+  "functional_outcome": "FUNCTIONAL_SUCCESS"
+}

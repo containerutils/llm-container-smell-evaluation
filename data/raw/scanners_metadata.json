@@ -1,0 +1,10 @@
+{
+  "grype": {
+    "version": "Application:         grype\nVersion:             0.116.0\nBuildDate:           2026-07-16T16:43:45Z\nGitCommit:           3b014b00097d43933e5cce485e744db8289a406f\nGitDescription:      v0.116.0\nPlatform:            linux/amd64\nGoVersion:           go1.26.3\nCompiler:            gc\nSyft Version:        v1.48.0\nSupported DB Schema: 6",
+    "db_status": "Path:      /root/.cache/grype/db/6/vulnerability.db\nSchema:    v6.1.9\nBuilt:     2026-07-22T07:06:24Z\nFrom:      https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.9_2026-07-22T00:36:31Z_1784703984.tar.zst?checksum=sha256%3A8496f58655ba6b5d1ed133e8591629d729a53021e7f1b20063b0577ca7c0f02f\nStatus:    valid"
+  },
+  "trivy": {
+    "version": "Version: 0.71.2\nVulnerability DB:\n  Version: 2\n  UpdatedAt: 2026-07-23 01:07:10.358837502 +0000 UTC\n  NextUpdate: 2026-07-24 01:07:10.358837302 +0000 UTC\n  DownloadedAt: 2026-07-23 05:06:53.440683076 +0000 UTC",
+    "db_status": null
+  }
+}

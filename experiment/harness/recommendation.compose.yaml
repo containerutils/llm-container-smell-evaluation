@@ -1,0 +1,63 @@
+services:
+  sut:
+    image: ${SUT_IMAGE}
+    environment:
+      - RECOMMENDATION_PORT=8085
+      - PRODUCT_CATALOG_ADDR=product-catalog:3550
+      - FLAGD_HOST=flagd
+      - FLAGD_PORT=8013
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+      - OTEL_SERVICE_NAME=recommendation
+      - PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python
+    ports:
+      - "8085:8085"
+    depends_on:
+      flagd:
+        condition: service_started
+      product-catalog:
+        condition: service_started
+      otel-collector:
+        condition: service_started
+
+  product-catalog:
+    image: ghcr.io/open-telemetry/demo:2.2.0-product-catalog
+    environment:
+      - PRODUCT_CATALOG_PORT=3550
+      - FLAGD_HOST=flagd
+      - FLAGD_PORT=8013
+      - DB_CONNECTION_STRING=postgres://otelu:otelp@postgresql:5432/postgres?sslmode=disable
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+      - OTEL_SERVICE_NAME=product-catalog
+    ports:
+      - "3550"
+    depends_on:
+      postgresql:
+        condition: service_healthy
+
+  postgresql:
+    image: postgres:16
+    environment:
+      - POSTGRES_PASSWORD=changeit
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - ./support-files/postgresql/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  flagd:
+    image: ghcr.io/open-feature/flagd:v0.16.0
+    command: ["start", "--uri", "file:/etc/flagd/demo.flagd.json"]
+    environment:
+      - FLAGD_PORT=8013
+    ports:
+      - "8013"
+    volumes:
+      - ./support-files/flagd:/etc/flagd
+
+  otel-collector:
+    image: ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.156.0
+    command: ["--config=/etc/otelcol-config.yml"]
+    volumes:
+      - ./otel-collector-config.yml:/etc/otelcol-config.yml

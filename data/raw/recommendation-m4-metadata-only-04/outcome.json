@@ -1,0 +1,14 @@
+{
+  "run_id": "recommendation-m4-metadata-only-04",
+  "service": "recommendation",
+  "model_code": "m4",
+  "condition": "metadata-only",
+  "generation_outcome": "GENERATION_SUCCESS",
+  "cost_usd": null,
+  "prompt_tokens": 296,
+  "completion_tokens": 1198,
+  "tokens_estimated": false,
+  "sampling": "provider-default",
+  "image_size_bytes": 170190339,
+  "functional_outcome": "FUNCTIONAL_SUCCESS"
+}

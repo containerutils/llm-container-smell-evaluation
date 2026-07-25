@@ -1,0 +1,32 @@
+metadata:
+  build_system: npm
+  business_rpc: oteldemo.PaymentService/Charge
+  documented_build_command: npm ci --omit=dev
+  documented_startup_behavior: node --require ./opentelemetry.js index.js
+  environment_variable_names:
+  - OTEL_SERVICE_NAME
+  - OTEL_EXPORTER_OTLP_ENDPOINT
+  - PAYMENT_PORT
+  identifier: payment
+  inclusion_patterns:
+  - src/payment/package.json
+  - src/payment/package-lock.json
+  - src/payment/index.js
+  - src/payment/charge.js
+  - src/payment/logger.js
+  - src/payment/opentelemetry.js
+  - pb/demo.proto
+  language: JavaScript on Node.js
+  lock_files:
+  - package-lock.json
+  manifests:
+  - package.json
+  port: 50051
+  protocol: gRPC
+  runtime: Node.js 22
+  service_path: src/payment
+  support_services:
+  - flagd
+  - otel-collector
+schema_version: 1
+service: payment

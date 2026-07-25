@@ -1,0 +1,14 @@
+{
+  "run_id": "payment-m2-repository-aware-01",
+  "service": "payment",
+  "model_code": "m2",
+  "condition": "repository-aware",
+  "generation_outcome": "GENERATION_SUCCESS",
+  "cost_usd": null,
+  "prompt_tokens": 70850,
+  "completion_tokens": 962,
+  "tokens_estimated": false,
+  "sampling": "provider-default",
+  "image_size_bytes": 294789089,
+  "functional_outcome": "FUNCTIONAL_SUCCESS"
+}

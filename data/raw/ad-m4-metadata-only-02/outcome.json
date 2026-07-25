@@ -1,0 +1,14 @@
+{
+  "run_id": "ad-m4-metadata-only-02",
+  "service": "ad",
+  "model_code": "m4",
+  "condition": "metadata-only",
+  "generation_outcome": "GENERATION_SUCCESS",
+  "cost_usd": null,
+  "prompt_tokens": 273,
+  "completion_tokens": 4036,
+  "tokens_estimated": false,
+  "sampling": "provider-default",
+  "image_size_bytes": 343479407,
+  "functional_outcome": "FUNCTIONAL_SUCCESS"
+}

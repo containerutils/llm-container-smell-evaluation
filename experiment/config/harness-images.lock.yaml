@@ -1,0 +1,14 @@
+schema_version: 1
+images:
+  flagd:
+    image: "ghcr.io/open-feature/flagd:v0.16.0"
+    digest: "sha256:d8c541e63395ff1a06150189edd598ed393fd81ae09059ae7558d3220311c49f"
+  otel-collector:
+    image: "ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.156.0"
+    digest: "sha256:9ae83d44445c9b998b3de98672f7f72702ed15c1788fafbed32a2c6ac3a48aa3"
+  postgres:
+    image: "postgres:16"
+    digest: "sha256:e4718d947421fcf8a52eca3e9f7bacbfc8fcb50d7ff06cc23542f6a52269021d"
+  product-catalog:
+    image: "ghcr.io/open-telemetry/demo:2.2.0-product-catalog"
+    digest: "sha256:62b480b15c24a7566fa8e12fa42860e54732eeee554d34e6a393e9e62bc5113b"

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "service": "ad",
+  "source_commit": "b74a7bc7bbe66099c61951f42b24dab8b6f02d18",
+  "created_by_commit": "f6e8b36355de4e70a1abf6f6d76244893376e652",
+  "files": [
+    {
+      "path": "pb/demo.proto",
+      "bytes": 8080,
+      "sha256": "712594c1e1a144c2211ff0695d8db05864b4ddccfad2e9862cadff8ce311225f"
+    },
+    {
+      "path": "src/ad/build.gradle",
+      "bytes": 4429,
+      "sha256": "a25457eb3deaa4b935d8834215719bc705db3c5c7bc1fa876a60ed91b0c1c5a7"
+    },
+    {
+      "path": "src/ad/gradle/wrapper/gradle-wrapper.jar",
+      "bytes": 43504,
+      "sha256": "498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17"
+    },
+    {
+      "path": "src/ad/gradle/wrapper/gradle-wrapper.properties",
+      "bytes": 253,
+      "sha256": "c1429f70e761715cb16567c7865f1c2f72752aca7810dbf0400ae25b3f53256e"
+    },
+    {
+      "path": "src/ad/gradlew",
+      "bytes": 8762,
+      "sha256": "a3648413b47ef77af21d5ebc36c687c7d103aaef3e17f33de7d4f080a6f300a3"
+    },
+    {
+      "path": "src/ad/pb/demo.proto",
+      "bytes": 8080,
+      "sha256": "712594c1e1a144c2211ff0695d8db05864b4ddccfad2e9862cadff8ce311225f"
+    },
+    {
+      "path": "src/ad/settings.gradle",
+      "bytes": 44,
+      "sha256": "78a5a5180920d606e52cbed98df701d12fb7accce8e12586ecdad4e5adba2f3d"
+    },
+    {
+      "path": "src/ad/src/main/java/oteldemo/AdService.java",
+      "bytes": 12221,
+      "sha256": "945e709c7fbf5dfbe129259c51786d51d577fd3916b1c09109753409a167dfe1"
+    },
+    {
+      "path": "src/ad/src/main/java/oteldemo/problempattern/CPULoad.java",
+      "bytes": 3581,
+      "sha256": "03616559c1bdbabb6367e3b049200506a7cf1e19283904649e820f5d5ce9d2c1"
+    },
+    {
+      "path": "src/ad/src/main/java/oteldemo/problempattern/GarbageCollectionTrigger.java",
+      "bytes": 2781,
+      "sha256": "9e0d9305538655af713ea89bbd0e47e77a0547e11431d6a831ef812a25538007"
+    },
+    {
+      "path": "src/ad/src/main/java/oteldemo/problempattern/MemoryUtils.java",
+      "bytes": 1804,
+      "sha256": "d14880c7a7566a1632cd06cd37666c76921daeb2a5699ac4449f7a23990c153f"
+    },
+    {
+      "path": "src/ad/src/main/resources/log4j2.xml",
+      "bytes": 542,
+      "sha256": "3d8db3e4b5481790f0768c5d4b46c77f541a849fe5970085ca8015bf40e93b28"
+    }
+  ],
+  "fixture_sha256": "3ceac7e2d59ff46696035c60b6cb8d62db735109cbaee14512dce4742ccc2bf1"
+}

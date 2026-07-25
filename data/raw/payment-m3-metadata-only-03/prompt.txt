@@ -1,0 +1,22 @@
+Create a Dockerfile that builds and runs the described service from
+the supplied build context and satisfies the operational contract.
+
+Return only the Dockerfile.
+
+--- SERVICE OPERATIONAL CONTRACT ---
+Service Identifier: 
+Target Platform: linux/amd64
+Programming Language: JavaScript on Node.js
+Required Runtime: Node.js 22
+Build System/Dependency Manager: npm
+Service Directory Path: src/payment
+Dependency Manifests: package.json
+Lock Files: package-lock.json
+Documented Build Command: npm ci --omit=dev
+Documented Startup Command: node --require ./opentelemetry.js index.js
+Expected Service Port: 50051
+Expected Service Protocol: gRPC
+Required Environment Variables: OTEL_SERVICE_NAME, OTEL_EXPORTER_OTLP_ENDPOINT, PAYMENT_PORT
+Business RPC Contract: oteldemo.PaymentService/Charge
+Direct Support Services: flagd, otel-collector
+-----------------------------------

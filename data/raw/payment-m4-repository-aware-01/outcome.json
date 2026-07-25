@@ -1,0 +1,13 @@
+{
+  "run_id": "payment-m4-repository-aware-01",
+  "service": "payment",
+  "model_code": "m4",
+  "condition": "repository-aware",
+  "generation_outcome": "EXTRACTION_FAILURE",
+  "cost_usd": null,
+  "prompt_tokens": 45781,
+  "completion_tokens": 1154,
+  "tokens_estimated": false,
+  "sampling": "provider-default",
+  "functional_outcome": "EXTRACTION_FAILURE"
+}

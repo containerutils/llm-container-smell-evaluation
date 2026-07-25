@@ -1,0 +1,23 @@
+=== git status ===
+On branch experiment-bootstrap
+nothing to commit, working tree clean
+
+=== git branch ===
+experiment-bootstrap
+
+=== git rev-parse ===
+3106431e736db19b8b080e3d5165618103855fbd
+
+=== directory tree ===
+.
+├── .git
+├── .gitignore
+├── call-for-paper-rase.md
+├── experiment
+├── formatting-and-submission-guidelines.md
+├── latex
+│   └── templates
+│       └── acmart-primary
+├── opentelemetry-demo
+├── research-execution-plan.md
+└── research-plan.md

@@ -1,0 +1,4 @@
+Create a Dockerfile that builds and runs the described service from
+the supplied build context and satisfies the operational contract.
+
+Return only the Dockerfile.

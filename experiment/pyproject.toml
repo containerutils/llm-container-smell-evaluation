@@ -1,0 +1,34 @@
+[project]
+name = "dockerfile-smells"
+version = "1.0.0"
+description = "Do LLMs Reproduce Dockerfile Smells?"
+readme = "../README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "polars>=0.20.0",
+    "pyarrow>=14.0.0",
+    "scipy>=1.11.0",
+    "statsmodels>=0.14.0",
+    "matplotlib>=3.8.0",
+    "jinja2>=3.1.0",
+    "pyyaml>=6.0.0",
+    "pydantic>=2.5.0",
+    "python-dotenv>=1.0.0",
+    "anthropic>=0.18.0",
+    "openai>=1.12.0",
+    "google-genai>=0.1.0",
+    "boto3>=1.30.0",
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.1.0",
+    "mypy>=1.8.0",
+]
+
+[tool.ruff]
+exclude = [
+    "fixtures",
+    "source",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

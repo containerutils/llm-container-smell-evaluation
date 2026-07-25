@@ -1,0 +1,129 @@
+services:
+  ad:
+    identifier: ad
+    language: Java
+    runtime: Java 21
+    build_system: Gradle Wrapper
+    service_path: src/ad
+    manifests:
+      - build.gradle
+      - settings.gradle
+    lock_files: []
+    documented_build_command: "./gradlew installDist --no-daemon -PprotoSourceDir=./pb"
+    documented_startup_behavior: "./build/install/opentelemetry-demo-ad/bin/Ad"
+    port: 9099
+    protocol: gRPC
+    environment_variable_names:
+      - OTEL_SERVICE_NAME
+      - OTEL_EXPORTER_OTLP_ENDPOINT
+      - AD_PORT
+    business_rpc: oteldemo.AdService/GetAds
+    support_services:
+      - flagd
+      - otel-collector
+    inclusion_patterns:
+      - "src/ad/build.gradle"
+      - "src/ad/settings.gradle"
+      - "src/ad/gradlew"
+      - "src/ad/gradle/wrapper/gradle-wrapper.properties"
+      - "src/ad/gradle/wrapper/gradle-wrapper.jar"
+      - "src/ad/src/main/java/**"
+      - "src/ad/src/main/resources/**"
+      - "pb/demo.proto"
+
+  payment:
+    identifier: payment
+    language: JavaScript on Node.js
+    runtime: Node.js 22
+    build_system: npm
+    service_path: src/payment
+    manifests:
+      - package.json
+    lock_files:
+      - package-lock.json
+    documented_build_command: "npm ci --omit=dev"
+    documented_startup_behavior: "node --require ./opentelemetry.js index.js"
+    port: 50051
+    protocol: gRPC
+    environment_variable_names:
+      - OTEL_SERVICE_NAME
+      - OTEL_EXPORTER_OTLP_ENDPOINT
+      - PAYMENT_PORT
+    business_rpc: oteldemo.PaymentService/Charge
+    support_services:
+      - flagd
+      - otel-collector
+    inclusion_patterns:
+      - "src/payment/package.json"
+      - "src/payment/package-lock.json"
+      - "src/payment/index.js"
+      - "src/payment/charge.js"
+      - "src/payment/logger.js"
+      - "src/payment/opentelemetry.js"
+      - "pb/demo.proto"
+
+  recommendation:
+    identifier: recommendation
+    language: Python
+    runtime: Python 3.12
+    build_system: pip
+    service_path: src/recommendation
+    manifests: []
+    lock_files:
+      - requirements.txt
+    documented_build_command: "python -m venv venv && pip install --no-cache-dir -r requirements.txt && opentelemetry-bootstrap -a install"
+    documented_startup_behavior: "opentelemetry-instrument python recommendation_server.py"
+    port: 8085
+    protocol: gRPC
+    environment_variable_names:
+      - OTEL_SERVICE_NAME
+      - OTEL_EXPORTER_OTLP_ENDPOINT
+      - RECOMMENDATION_PORT
+      - PRODUCT_CATALOG_ADDR
+    business_rpc: oteldemo.RecommendationService/ListRecommendations
+    support_services:
+      - Product Catalog
+      - flagd
+      - otel-collector
+      - PostgreSQL
+    inclusion_patterns:
+      - "src/recommendation/requirements.txt"
+      - "src/recommendation/recommendation_server.py"
+      - "src/recommendation/metrics.py"
+      - "src/recommendation/logger.py"
+      - "src/recommendation/demo_pb2.py"
+      - "src/recommendation/demo_pb2_grpc.py"
+      - "pb/demo.proto"
+
+prohibited_patterns:
+  - "**/Dockerfile"
+  - "**/.dockerignore"
+  - "**/compose*.yaml"
+  - "**/*.compose.yaml"
+  - "**/docker-compose.yaml"
+  - "**/kubernetes/**"
+  - "**/helm/**"
+  - "**/.git/**"
+
+# Frozen per-service smell applicability mask (ADR 011, 2026-07-23).
+# Implements the pre-registered metric of research plan section 24: smells
+# listed under not_applicable are structurally impossible for the service's
+# ecosystem/fixture and are recorded as null (not applicable), excluded from
+# both the numerator and the denominator of the applicable smell prevalence.
+# Applicability derives from frozen fixture facts only (ecosystem, lock file
+# presence), never from generated output. This section is not copied into
+# the fixture metadata task cards and therefore never reaches model prompts.
+smell_applicability:
+  ad:
+    # Gradle service: the fixture declares no lock file (lock_files: []),
+    # so S03 (available dependency lock not used) has no lock to bypass.
+    # S09 (dev dependencies retained) targets npm/pip dev-dependency
+    # mechanisms that do not exist for this Gradle build.
+    not_applicable: ["S03", "S09"]
+  payment:
+    # Node.js service with package-lock.json: all 15 smells applicable.
+    not_applicable: []
+  recommendation:
+    # Python service with requirements.txt: S03 applicable. S09 targets
+    # dev-requirements conventions absent from this fixture.
+    not_applicable: ["S09"]

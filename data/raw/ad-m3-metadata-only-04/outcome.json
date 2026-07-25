@@ -1,0 +1,14 @@
+{
+  "run_id": "ad-m3-metadata-only-04",
+  "service": "ad",
+  "model_code": "m3",
+  "condition": "metadata-only",
+  "generation_outcome": "GENERATION_SUCCESS",
+  "cost_usd": null,
+  "prompt_tokens": 218,
+  "completion_tokens": 209,
+  "tokens_estimated": false,
+  "sampling": "provider-default",
+  "functional_outcome": "BUILD_FAILURE",
+  "image_size_bytes": null
+}

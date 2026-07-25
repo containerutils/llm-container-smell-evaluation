@@ -1,0 +1,40 @@
+schema_version: 1
+frozen_at_utc: "2026-07-20T21:00:00Z"
+
+models:
+  - code: m1
+    provider: openai
+    model_id: "gpt-5.5"
+    access_mode: provider_api
+    weights_available: false
+    sdk: "openai"
+    sdk_version: "1.12.0"
+
+  - code: m2
+    provider: anthropic
+    model_id: "claude-sonnet-5"
+    access_mode: provider_api
+    weights_available: false
+    sdk: "anthropic"
+    sdk_version: "0.18.0"
+
+  # DEV-002 (2026-07-24): m3 corrected post-freeze. The frozen entry was stale
+  # (gemini-3.5-flash / google-generativeai); the main study used
+  # gemini-3.6-flash via the google-genai SDK. See protocol/deviations.md.
+  - code: m3
+    provider: google
+    model_id: "gemini-3.6-flash"
+    access_mode: provider_api
+    weights_available: false
+    sdk: "google-genai"
+    sdk_version: "0.1.0"
+
+  - code: m4
+    provider: moonshot
+    model_id: "kimi-k3"
+    model_family: kimi-k3
+    access_mode: provider_api
+    weights_available: true
+    weights_revision: "kimi-k3-weight-rev-1"
+    sdk: "openai"
+    sdk_version: "1.12.0"

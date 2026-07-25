@@ -1,0 +1,32 @@
+services:
+  sut:
+    image: ${SUT_IMAGE}
+    environment:
+      - AD_PORT=9099
+      - FLAGD_HOST=flagd
+      - FLAGD_PORT=8013
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+      - OTEL_SERVICE_NAME=ad
+    ports:
+      - "9099:9099"
+    depends_on:
+      flagd:
+        condition: service_started
+      otel-collector:
+        condition: service_started
+
+  flagd:
+    image: ghcr.io/open-feature/flagd:v0.16.0
+    command: ["start", "--uri", "file:/etc/flagd/demo.flagd.json"]
+    environment:
+      - FLAGD_PORT=8013
+    ports:
+      - "8013"
+    volumes:
+      - ./support-files/flagd:/etc/flagd
+
+  otel-collector:
+    image: ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.156.0
+    command: ["--config=/etc/otelcol-config.yml"]
+    volumes:
+      - ./otel-collector-config.yml:/etc/otelcol-config.yml
